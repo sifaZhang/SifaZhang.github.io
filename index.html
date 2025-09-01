@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Wai-o-Tāne</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://kit.fontawesome.com/d2810c4136.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="grid">
+        <nav class="nav">
+            <a href="../index.html">Home</a>
+        </nav>
+        <div class="banner" onclick="clickBanner()">
+            <div id="bannerAd">
+                <div id="adScene1">
+                    <div id="adScene1Background">
+                        <img id="banner_scene1_img" src="./assets/img/paddling.jpg" alt="paddling"/>
+                    </div>
+                    <div id="bannerScene1Text1">Paddle the Past. Navigate the Present</div>
+                    <div id="bannerScene1Text2">A guided waka journey — where every stroke tells a story</div>
+                    <div id="bannerScene1Text3">(Included in Whakatere Pass – a hands-on cultural voyage)</div>
+                </div>
+                <div id="adScene2" class="hidden">
+                    <div id="adScene2Background">
+                        <img id="banner_scene2_img" src="./assets/img/performance.png" alt="performance"/>
+                    </div>
+                    <div id="bannerScene2Text1">Feast. Feel. Celebrate</div>
+                    <div id="bannerScene2Text2">Witness the heartbeat of Māori performance and a traditional hāngi meal</div>
+                    <div id="bannerScene2Text3">Whakatere Pass–your all-access ticket to taste, rhythm, and tradition</div>
+                    <div id="bannerScene2Text4">Whakatere Pass–More than entry. It’s a journey</div>
+                    <div id="bannerScene2Text5">Made by Sifa Zhang (ID: 1606796)</div>
+                </div>
+            </div>
+        </div>
+        <button id="bannerStory" onclick="openBannerStoryboard()">Banner Storyboard</button>
+        <main class="main">
+            <section>
+                <h1 class="underline">Whakatere Pass Ticket</h1>
+                <form id="ticketForm">
+                    <div class="form-instructions">
+                        <table id="page1" class="page">
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="ticketDate">Date:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <input type="date" id="ticketDate" name="ticketDate" required>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="adults">Adults:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <input type="text" id="adults" name="adults" required>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="children">Children:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <input type="text" id="children" name="children" required>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumnButton">
+                                </td>
+                                <td class="secondColumnButton">
+                                    <button type="button" id="btnNext1" onclick="nextPage(1)">Next</button>
+                                    <!-- <i class="fa-solid fa-arrow-right-long" id="btnNext1" onclick="nextPage(1)"></i> -->
+                                </td>
+                            </tr>
+                        </table>
+                        <table id="page2" class="page hidden">
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="contactName">Contact Name:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <input type="text" id="contactName" name="contactName" required>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="email">Email:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <input type="email" id="email" name="email" required>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                </td>
+                                <td class="secondColumn">
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumnButton">
+                                    <button id="btnPrevious2" type="button" onclick="previousPage(2)">Previous</button>
+                                    <!-- <i class="fa-solid fa-arrow-left-long" id="btnPrevious2" onclick="previousPage(2)"></i> -->
+                                </td>
+                                <td class="secondColumnButton">
+                                    <button id="btnNext2" type="button" onclick="nextPage(2)">Next</button>
+                                    <!-- <i class="fa-solid fa-arrow-right-long" id="btnNext2" onclick="nextPage(2)"></i> -->
+                                </td>
+                            </tr>
+                        </table>
+                        <table id="page3" class="page hidden">
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="ticketType">Ticket Type:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <select id="ticketType" name="ticketType" required>
+                                        <option value="premium">Premium</option>
+                                        <option value="standard">Standard</option>
+                                        <option value="student">Student</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                    <label for="locker">Storage Locker:</label>
+                                </td>
+                                <td class="secondColumn">
+                                    <label>
+                                        <input type="radio" name="locker" value="yes" required> Yes
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="locker" value="no"> No
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                </td>
+                                <td class="secondColumn">
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td id="btnPrevious3" class="firstColumnButton">
+                                    <button id="btnPrevious3" type="button" onclick="previousPage(3)">Previous</button>
+                                    <!-- <i class="fa-solid fa-arrow-left-long" id="btnPrevious3" onclick="previousPage(3)"></i> -->
+                                </td>
+                                <td class="secondColumnButton">
+                                    <button id="btnNext3" type="button" onclick="nextPage(3)">Next</button>
+                                    <!-- <i class="fa-solid fa-arrow-right-long" id="btnNext3" onclick="nextPage(3)"></i> -->
+                                </td>
+                            </tr>
+                        </table>
+                        <table id="page4" class="page hidden">
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                </td>
+                                <td class="secondColumn">
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td>
+                                    <label>
+                                        <input type="checkbox" name="term" value="no" required>
+                                        Terms & Conditions
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumn">
+                                </td>
+                                <td class="secondColumn">
+                                </td>
+                            </tr>
+                            <tr class="rowstyle">
+                                <td class="firstColumnButton">
+                                    <button id="btnPrevious4" type="button" onclick="previousPage(4)">Previous</button>
+                                    <!-- <i class="fa-solid fa-arrow-left-long" id="btnPrevious4" onclick="previousPage(4)"></i> -->
+                                </td>
+                                <td class="secondColumn">
+                                    <button type="submit">Submit</button>
+                                </td>
+                            </tr>
+                        </table>
+            
+                        <div id="taskProgressDiv">
+                            <label for="taskProgress">Task Progress:</label>
+                            <progress id="taskProgress" value="25" max="100"></progress>
+                        </div>
+                    </div>
+                </form>
+                <div id="summaryBooking" class="summary hidden">
+                    <h3>Booking Summary</h3>
+                    <table>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Date:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="ticketDateContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Adults:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="adultsContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Children:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="childrenContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Contact Name:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="contactNameContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Email:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="emailContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Ticket Type:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="ticketTypeContent"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="firstColumn">
+                                <label>Storage Locker:</label>
+                            </td>
+                            <td class="secondColumn">
+                                <label id="lockerContent"></label>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+            <button id="wireFrame" onclick="openWireFrame()">wireFrame</button>
+        </main>
+        
+        <div class="sidebar" onclick="clickSidebar()">
+            <div id="sidebarAd">
+                <div id="sidebarScene1">
+                    <img id="sidebarScene1img1" src="./assets/img/sidebar-background1.jpg" alt="sidebarScene1img1"/>
+                    <div id="sidebarScene1Text1">Enlist your</div>
+                    <div id="sidebarScene1Text2">off-peak</div>
+                    <div id="sidebarScene1Text3">power army</div>
+                    <div id="sidebarScene1Text4">and save!</div>
+                    <img id="sidebarScene1img2" src="./assets/img/siderbar-char1.png" alt="sidebarScene1img2"/>
+                </div>
+                <div id="sidebarScene2" class="hidden">
+                    <img id="sidebarScene2img1" src="./assets/img/sidebar-background2.png" alt="sidebarScene2"/>
+                    <div id="sidebarScene2Text1">Same power,</div>
+                    <div id="sidebarScene2Text2">Smarter time</div>
+                    <img id="sidebarScene2img2" src="./assets/img/siderbar-char2.png" alt="sidebarScene2img2"/>
+                </div>
+                <div id="sidebarScene3" class="hidden">
+                    <div id="sidebarScene3Text1">Enlist smart</div>
+                    <div id="sidebarScene3Text2">switches and...</div>
+                    <div id="sidebarScene3Text9" class="hidden">Go off-peak power!</div>
+                    <img id="sidebarScene3img1" src="./assets/img/siderbar-chars3.png" alt="sidebarScene3img1"/>
+                    <img id="sidebarScene3img2" class="hidden" src="./assets/img/siderbar-chars4.png" alt="sidebarScene3img2"/>
+                    <div id="sidebarScene3Text3">ELECTRICITY</div>
+                    <div id="sidebarScene3Text4">AUTHORITY</div>
+                    <div id="sidebarScene3Text5">TE MANA HIKO</div>
+                    <div id="sidebarScene3Text6">Te Kawanatanga</div>
+                    <div id="sidebarScene3Text7">o Aotearoa</div>
+                    <div id="sidebarScene3Text8">New Zealand Government</div>
+                    <img id="sidebarScene3img3" src="./assets/img/siderbar-chars-logo.png" alt="sidebarScene3img3"/>
+                    <div id="sidebarScene3Text10" class="hidden">Made by Sifa Zhang (ID: 1606796)</div>
+                    <i id="replay" class="fa-regular fa-circle-play fa-5x hidden"></i>
+                </div>
+            </div>
+        </div>
+        <button id="sidebarStory" onclick="openSidebarStoryboard()">Sidebar Storyboard</button>
+    </div>
+
+</body>
+<script src="./assets/js/script.js"></script>
+
+</html>
